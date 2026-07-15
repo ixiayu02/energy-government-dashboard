@@ -1,17 +1,17 @@
 # 能源政务隐私计算驾驶舱实施方案
 
-> 状态：待确认。本文档是页面开发前的实施基线。任务书与用户指令优先于视觉参考图；确认前不进入 5 个业务页面的完整编码。
+> 状态：已按方案完成。本文档保留页面开发前的实施基线；任务书与用户指令始终优先于视觉参考图。
 
-## 0. 当前初始化状态
+## 0. 最终实现状态
 
 - 项目目录：`C:/Users/1/Documents/project/energy-government-dashboard`
-- 本地 Git 仓库：已初始化，当前分支为 `main`，尚无提交
+- 本地 Git 仓库：已初始化，当前分支为 `main`，包含按功能拆分的本地提交
 - `.gitignore`：已创建，包含依赖、构建产物、环境变量、日志、覆盖率和编辑器目录等忽略规则
 - Git：`2.45.1.windows.1`
-- Node.js / npm：当前 PATH 与常见安装位置均未发现，Vite 初始化、依赖安装、开发服务器和构建检查尚不能执行
+- Node.js / npm：已安装并验证 Node.js `24.18.0`、npm `11.16.0`
 - 参考资料：已读取主任务书全文，并将 `能源政务.pptx` 的 5 个矢量页面只读导出到临时目录完成视觉审阅
 
-Node.js/npm 可用后，首先执行 Vite React TypeScript 初始化、依赖安装、`npm run dev` 与 `npm run build`；两项验证成功后才创建 `chore: initialize energy government dashboard` 首次提交。
+Vite React TypeScript 工程、依赖、开发服务器与生产构建均已验证；首次提交和后续 8 个功能/修复提交已完成。
 
 ## 1. 项目目标与业务范围
 
@@ -329,6 +329,6 @@ main
 
 每次提交前执行 `git status`、`git diff`、`npm run build`，并在适用时执行 lint/test。禁止 `git reset --hard` 与 `git push --force`。当前没有远程仓库，因此只创建本地提交；README 将说明 `git remote add origin <URL>` 与首次推送步骤，不虚构远程地址。
 
-## 确认点
+## 实施结论
 
-确认本方案并解决 Node.js/npm 环境后，才进入 Vite 初始化和完整页面开发。当前不会创建伪造的构建结果或首次提交。
+5 个页面、统一数据层、全局交互、响应式、浏览器截图、README 和接入文档均已按此方案完成。最终可验证结果见 `docs/QA_REPORT.md`。

@@ -8,6 +8,7 @@
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "test": "node scripts/check-responsive.mjs",
+    "test:api": "node scripts/check-api-mode.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
