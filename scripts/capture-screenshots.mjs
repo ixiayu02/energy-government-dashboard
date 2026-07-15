@@ -22,7 +22,7 @@ try {
     const page = await context.newPage()
     const errors = []
     page.on('console', (message) => {
-      if (message.type() === 'error') errors.push(message.text())
+      if (message.type() === 'error' || message.type() === 'warning') errors.push(`${message.type()}: ${message.text()}`)
     })
     page.on('pageerror', (error) => errors.push(error.message))
     await page.goto(`${baseUrl}${dashboardPage.path}`, { waitUntil: 'networkidle' })

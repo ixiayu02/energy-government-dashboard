@@ -1,9 +1,11 @@
 import { createBrowserRouter, Navigate } from 'react-router-dom'
+import { LoadingState } from '../components/status/DataStates'
 import { AppShell } from './AppShell'
 
 export const router = createBrowserRouter([
   {
     element: <AppShell />,
+    HydrateFallback: LoadingState,
     children: [
       {
         path: '/',

@@ -46,7 +46,7 @@ try {
       const page = await context.newPage()
       const runtimeErrors = []
       page.on('console', (message) => {
-        if (message.type() === 'error') runtimeErrors.push(message.text())
+        if (message.type() === 'error' || message.type() === 'warning') runtimeErrors.push(`${message.type()}: ${message.text()}`)
       })
       page.on('pageerror', (error) => runtimeErrors.push(error.message))
       await page.goto(`${baseUrl}${route.path}`, { waitUntil: 'networkidle' })

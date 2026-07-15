@@ -18,7 +18,7 @@ PowerShell 执行策略会阻止当前机器直接加载 `npm.ps1`，验证命�
 | ESLint | `npm run lint` | 通过，0 error |
 | 响应式回归 | `npm run test` | 通过，5 路由 × 3 视口 |
 | API 错误态 | `npm run test:api` | API 构建下 5 路由均显示可重试错误态，随后恢复 Mock 构建 |
-| 页面截图 | `node scripts/capture-screenshots.mjs` | 5 张 1920×1080 截图完成，0 console error |
+| 页面截图 | `node scripts/capture-screenshots.mjs` | 5 张 1920×1080 截图完成，0 console error/warning |
 
 生产构建存在一条 ECharts 共享包大于 500 KB（未压缩）的 Vite 性能提示，不是构建错误；共享包 gzip 约 221 KB。业务页面已经按路由延迟加载，后续可再按图表类型拆分。
 
@@ -30,7 +30,7 @@ PowerShell 执行策略会阻止当前机器直接加载 `npm.ps1`，验证命�
 - 点击“下一页”从第 1 / 20 页进入第 2 / 20 页。
 - 刷新按钮触发重新请求并更新时间；全屏按钮绑定浏览器 Fullscreen API。
 - ECharts hover tooltip 已由真实 canvas 图表启用。
-- 应用内浏览器 DOM 检查未发现页面运行时错误。
+- 应用内浏览器 DOM 检查未发现最终页面运行时错误；路由加载占位已配置，生产回归无 console warning。
 
 ## 响应式矩阵
 
@@ -63,4 +63,3 @@ PowerShell 执行策略会阻止当前机器直接加载 `npm.ps1`，验证命�
 - 表格使用客户端分页；大规模数据应改为后端分页。
 - Mock 碳核算、能源折标、风险阈值是演示口径。
 - ECharts 共享包仍有进一步拆分空间。
-
