@@ -1,0 +1,47 @@
+:root {
+  --bg-page: #06101e;
+  --bg-sidebar: #071524;
+  --bg-header: #041222;
+  --bg-panel: #0b2033;
+  --bg-panel-strong: #0d2941;
+  --bg-control: #071a2c;
+  --border-default: #154a70;
+  --border-emphasis: #1676ad;
+  --text-primary: #eaf5ff;
+  --text-secondary: #8eaac0;
+  --text-muted: #63839a;
+  --accent-cyan: #21c7e8;
+  --accent-blue: #247cff;
+  --accent-violet: #755eea;
+  --success: #38d98b;
+  --warning: #f7b84b;
+  --danger: #ef5b5b;
+  --chart-grid: rgb(102 163 198 / 16%);
+  --table-row-alt: rgb(21 74 112 / 12%);
+  --focus-ring: 0 0 0 3px rgb(33 199 232 / 24%);
+  --panel-glow: 0 0 18px rgb(24 132 190 / 10%);
+  --sidebar-width: 216px;
+  --topbar-height: 88px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --radius-control: 6px;
+  --radius-card: 18px;
+  --radius-panel: 20px;
+  font-family: 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', Arial, sans-serif;
+  color: var(--text-primary);
+  background: var(--bg-page);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (max-width: 1500px) {
+  :root {
+    --sidebar-width: 176px;
+    --topbar-height: 98px;
+  }
+}
