@@ -110,3 +110,57 @@ export function donutChartOption(data: DistributionDatum[], centerLabel: string,
     }],
   }
 }
+
+export interface HeatmapDatum {
+  xName: string
+  yName: string
+  value: number
+}
+
+export function matrixHeatmapOption(data: HeatmapDatum[]): EChartsOption {
+  const xNames = [...new Set(data.map((item) => item.xName))]
+  const yNames = [...new Set(data.map((item) => item.yName))]
+  const values = data.map((item) => item.value)
+  const min = values.length ? Math.floor(Math.min(...values) / 5) * 5 : 0
+  const max = values.length ? Math.ceil(Math.max(...values) / 5) * 5 : 100
+  return {
+    animationDuration: 380,
+    tooltip: {
+      ...tooltipStyle,
+      position: 'top',
+      formatter: (params) => {
+        const value = (params as { value?: [number, number, number] }).value
+        return value ? `${yNames[value[1]]}<br/>${xNames[value[0]]}：${value[2].toFixed(1)}` : ''
+      },
+    },
+    grid: { left: 86, right: 18, top: 8, bottom: 50 },
+    xAxis: {
+      type: 'category',
+      data: xNames,
+      axisLine: { lineStyle: { color: '#28506b' } },
+      axisTick: { show: false },
+      axisLabel: { color: '#a9c0d1', fontSize: 9, interval: 0, rotate: 28 },
+    },
+    yAxis: {
+      type: 'category',
+      data: yNames,
+      axisLine: { show: false },
+      axisTick: { show: false },
+      axisLabel: { color: '#a9c0d1', fontSize: 9 },
+    },
+    visualMap: {
+      min,
+      max,
+      show: false,
+      calculable: true,
+      inRange: { color: ['#0d62b8', '#1ecbd5', '#f5cc49', '#f05b4f'] },
+    },
+    series: [{
+      type: 'heatmap',
+      data: data.map((item) => [xNames.indexOf(item.xName), yNames.indexOf(item.yName), item.value]),
+      label: { show: false },
+      itemStyle: { borderColor: '#08283f', borderWidth: 1 },
+      emphasis: { itemStyle: { shadowBlur: 8, shadowColor: 'rgba(0, 220, 255, .35)' } },
+    }],
+  }
+}
