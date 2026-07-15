@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.env
+.env.local
+.env.*.local
+*.log
+coverage/
+.vscode/
+.idea/
+.DS_Store
+
+# Optional local-only toolchains and generated QA artifacts
+.tools/
+tmp/
+
