@@ -6,10 +6,10 @@ dist/
 *.log
 coverage/
 .vscode/
+.vs/
 .idea/
 .DS_Store
 
 # Optional local-only toolchains and generated QA artifacts
 .tools/
 tmp/
-
