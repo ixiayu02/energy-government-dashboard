@@ -121,23 +121,70 @@
 .industry-orbit span { overflow: hidden; max-width: 100%; text-overflow: ellipsis; white-space: nowrap; }
 .industry-orbit small { color: var(--text-muted); font-size: 9px; }
 
+.economy-page__primary-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(320px, 1fr) minmax(320px, 1.06fr);
+  gap: 12px;
+}
+
+.economy-page__primary-grid .panel { height: 302px; }
+
+.economy-page__secondary-grid {
+  display: grid;
+  grid-template-columns: 1fr 0.9fr 1.22fr;
+  gap: 12px;
+}
+
+.economy-page__secondary-grid .panel { height: 206px; }
+.economy-page__table { min-height: 218px; }
+
+.metric-summary-list {
+  display: grid;
+  margin-top: 1px;
+}
+
+.metric-summary-list > div {
+  display: grid;
+  grid-template-columns: minmax(110px, 1fr) 72px 82px 92px;
+  align-items: center;
+  min-height: 38px;
+  border-bottom: 1px solid rgb(82 153 194 / 16%);
+  color: var(--text-secondary);
+  font-size: 11px;
+}
+
+.metric-summary-list > div:last-child { border-bottom: 0; }
+.metric-summary-list strong { color: var(--text-primary); font-size: 14px; font-weight: 500; }
+.metric-summary-list em { color: var(--success); font-style: normal; }
+.metric-summary-list em.is-bad { color: var(--danger); }
+
 @media (max-width: 1500px) {
   .overview-page__primary-grid { grid-template-columns: minmax(0, 1.35fr) minmax(280px, 1fr) minmax(220px, 0.72fr); }
   .overview-page__primary-grid .panel { height: 280px; }
   .overview-page__secondary-grid .panel { height: 190px; }
+  .economy-page__primary-grid { grid-template-columns: minmax(0, 1.25fr) minmax(270px, 0.95fr) minmax(280px, 1fr); }
+  .economy-page__primary-grid .panel { height: 286px; }
 }
 
 @media (max-width: 1180px) {
   .overview-page__primary-grid,
-  .overview-page__secondary-grid { grid-template-columns: 1fr 1fr; }
+  .overview-page__secondary-grid,
+  .economy-page__primary-grid,
+  .economy-page__secondary-grid { grid-template-columns: 1fr 1fr; }
   .overview-page__privacy,
-  .overview-page__insight { grid-column: 1 / -1; }
+  .overview-page__insight,
+  .economy-page__primary-grid .panel:last-child,
+  .economy-page__summary { grid-column: 1 / -1; }
 }
 
 @media (max-width: 760px) {
   .overview-page__primary-grid,
-  .overview-page__secondary-grid { grid-template-columns: 1fr; }
+  .overview-page__secondary-grid,
+  .economy-page__primary-grid,
+  .economy-page__secondary-grid { grid-template-columns: 1fr; }
   .overview-page__privacy,
-  .overview-page__insight { grid-column: auto; }
+  .overview-page__insight,
+  .economy-page__primary-grid .panel:last-child,
+  .economy-page__summary { grid-column: auto; }
   .industry-orbits { grid-template-columns: repeat(3, minmax(0, 1fr)); height: auto; }
 }
