@@ -164,3 +164,47 @@ export function matrixHeatmapOption(data: HeatmapDatum[]): EChartsOption {
     }],
   }
 }
+
+export interface GroupedBarDatum {
+  category: string
+  seriesName: string
+  value: number
+}
+
+export function groupedBarChartOption(data: GroupedBarDatum[]): EChartsOption {
+  const categories = [...new Set(data.map((item) => item.category))]
+  const seriesNames = [...new Set(data.map((item) => item.seriesName))]
+  return {
+    animationDuration: 400,
+    color: chartColors,
+    tooltip: { ...tooltipStyle, trigger: 'axis', axisPointer: { type: 'shadow' } },
+    legend: {
+      top: 0,
+      right: 4,
+      itemWidth: 9,
+      itemHeight: 7,
+      textStyle: { color: '#8eaac0', fontSize: 9 },
+    },
+    grid: { left: 44, right: 16, top: 40, bottom: 50 },
+    xAxis: {
+      type: 'category',
+      data: categories,
+      axisLine: { lineStyle: { color: '#28506b' } },
+      axisTick: { show: false },
+      axisLabel: { color: '#9ab3c5', fontSize: 9, interval: 0, rotate: 25 },
+    },
+    yAxis: {
+      type: 'value',
+      scale: true,
+      axisLine: { show: false },
+      axisLabel: { color: '#8eaac0', fontSize: 9 },
+      splitLine: { lineStyle: { color: 'rgba(102, 163, 198, 0.14)' } },
+    },
+    series: seriesNames.map((seriesName) => ({
+      name: seriesName,
+      type: 'bar',
+      barMaxWidth: 13,
+      data: categories.map((category) => data.find((item) => item.category === category && item.seriesName === seriesName)?.value ?? 0),
+    })),
+  }
+}

@@ -26,7 +26,7 @@ function keyIndustryKpi(query: FilterQuery, count: number): KpiDatum {
 }
 
 export function getMockIndustry(query: FilterQuery): IndustryViewModel {
-  const industries = mockMetricAdapter.industryRows(query, metrics)
+  const industries = mockMetricAdapter.industryRows(query, [...metrics, 'change_rate'])
   const ranking = mockMetricAdapter.ranking(query, 'industry_score', 'industry')
   const heatmap: IndustryHeatmapCell[] = industries.flatMap((row) => metrics.map((metricCode) => ({
     industryCode: row.industryCode,
