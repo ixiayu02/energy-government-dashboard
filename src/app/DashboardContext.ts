@@ -1,4 +1,5 @@
 import { createContext, useContext } from 'react'
+import type { FilterOptions } from '../data/types'
 
 export interface DashboardFilters {
   period: string
@@ -6,18 +7,9 @@ export interface DashboardFilters {
   industryCode: string
 }
 
-export interface FilterOption {
-  value: string
-  label: string
-}
-
 export interface DashboardContextValue {
   filters: DashboardFilters
-  filterOptions: {
-    periods: FilterOption[]
-    regions: FilterOption[]
-    industries: FilterOption[]
-  }
+  filterOptions: FilterOptions
   refreshedAt: Date
   refreshVersion: number
   updateFilter: (key: keyof DashboardFilters, value: string) => void

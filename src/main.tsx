@@ -4,6 +4,7 @@ import { App } from './app/App'
 import './styles/tokens.css'
 import './styles/globals.css'
 import './styles/layout.css'
+import './styles/components.css'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
