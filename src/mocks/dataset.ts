@@ -75,9 +75,9 @@ export const enterprises: EnterpriseProfile[] = Array.from({ length: 100 }, (_, 
 })
 
 function scoreLevel(score: number) {
-  if (score >= 84) return 'A'
-  if (score >= 76) return 'B'
-  if (score >= 68) return 'C'
+  if (score >= 87) return 'A'
+  if (score >= 79) return 'B'
+  if (score >= 70) return 'C'
   return 'D'
 }
 
@@ -161,8 +161,9 @@ function buildMetrics() {
         0.42,
         2.1,
       )
+      const compliancePenalty = enterpriseIndex % 23 === 0 ? 18 : enterpriseIndex % 10 === 0 ? 9 : 0
       const lowCarbonScore = clamp(
-        94.6 - carbonIntensity * 0.36 - carbonTotal * 1.25 + periodIndex * 0.16,
+        99.5 - carbonIntensity * 0.48 - carbonTotal * 1.5 + periodIndex * 0.16 - compliancePenalty,
         60,
         95,
       )

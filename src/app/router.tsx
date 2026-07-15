@@ -1,20 +1,30 @@
 import { createBrowserRouter, Navigate } from 'react-router-dom'
 import { AppShell } from './AppShell'
-import { EconomyPage } from '../pages/EconomyPage/EconomyPage'
-import { IndustryPage } from '../pages/IndustryPage/IndustryPage'
-import { LowCarbonPage } from '../pages/LowCarbonPage/LowCarbonPage'
-import { OverviewPage } from '../pages/OverviewPage/OverviewPage'
-import { TaxElectricPage } from '../pages/TaxElectricPage/TaxElectricPage'
 
 export const router = createBrowserRouter([
   {
     element: <AppShell />,
     children: [
-      { path: '/', element: <OverviewPage /> },
-      { path: '/economy', element: <EconomyPage /> },
-      { path: '/tax-electric', element: <TaxElectricPage /> },
-      { path: '/low-carbon', element: <LowCarbonPage /> },
-      { path: '/industry', element: <IndustryPage /> },
+      {
+        path: '/',
+        lazy: async () => ({ Component: (await import('../pages/OverviewPage/OverviewPage')).OverviewPage }),
+      },
+      {
+        path: '/economy',
+        lazy: async () => ({ Component: (await import('../pages/EconomyPage/EconomyPage')).EconomyPage }),
+      },
+      {
+        path: '/tax-electric',
+        lazy: async () => ({ Component: (await import('../pages/TaxElectricPage/TaxElectricPage')).TaxElectricPage }),
+      },
+      {
+        path: '/low-carbon',
+        lazy: async () => ({ Component: (await import('../pages/LowCarbonPage/LowCarbonPage')).LowCarbonPage }),
+      },
+      {
+        path: '/industry',
+        lazy: async () => ({ Component: (await import('../pages/IndustryPage/IndustryPage')).IndustryPage }),
+      },
       { path: '*', element: <Navigate to="/" replace /> },
     ],
   },
