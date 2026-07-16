@@ -1,0 +1,12 @@
+services:
+  dashboard:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+      args:
+        VITE_DATA_MODE: mock
+        VITE_API_BASE_URL: /api
+    image: energy-government-dashboard:local
+    ports:
+      - "8080:80"
+    restart: unless-stopped

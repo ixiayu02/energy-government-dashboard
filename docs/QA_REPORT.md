@@ -63,3 +63,4 @@ PowerShell 执行策略会阻止当前机器直接加载 `npm.ps1`，验证命�
 - 表格使用客户端分页；大规模数据应改为后端分页。
 - Mock 碳核算、能源折标、风险阈值是演示口径。
 - ECharts 共享包仍有进一步拆分空间。
+- 当前机器未安装 Docker CLI，因此 Dockerfile、Nginx 与 Compose 配置已完成静态审阅，但未在本机执行容器镜像构建；部署环境需按详细说明书再运行一次 `docker build` 验证。

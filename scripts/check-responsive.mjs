@@ -51,7 +51,11 @@ try {
       page.on('pageerror', (error) => runtimeErrors.push(error.message))
       await page.goto(`${baseUrl}${route.path}`, { waitUntil: 'networkidle' })
       await page.locator('.data-state--loading').waitFor({ state: 'detached', timeout: 10_000 }).catch(() => undefined)
-      await page.waitForTimeout(250)
+      await page.waitForFunction(() => {
+        const canvases = [...document.querySelectorAll('canvas')]
+        return canvases.length > 0 && canvases.every((canvas) => canvas.width > 0 && canvas.height > 0)
+      }, undefined, { timeout: 5_000 }).catch(() => undefined)
+      await page.waitForTimeout(100)
       const result = await page.evaluate(({ expectedKpis }) => {
         const root = document.documentElement
         const canvases = [...document.querySelectorAll('canvas')]

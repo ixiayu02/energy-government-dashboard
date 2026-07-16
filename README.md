@@ -46,6 +46,7 @@
 
 ```text
 energy-government-dashboard/
+├─ deploy/                     Nginx 与 Docker Compose 部署配置
 ├─ docs/                       实施方案、接口清单、视觉差异与 QA 记录
 ├─ screenshots/                5 个页面的实际浏览器截图
 ├─ scripts/                    截图与响应式/API 模式检查脚本
@@ -64,7 +65,10 @@ energy-government-dashboard/
 │  ├─ mocks/                   统一实体与页面 ViewModel
 │  ├─ pages/                   5 个业务页面
 │  └─ styles/                  Token、全局、布局、组件和页面样式
-├─ .env.example
+├─ .env.example                通用环境变量示例
+├─ .env.development.example    本地 Mock 配置示例
+├─ .env.production.example     生产 API 配置示例
+├─ Dockerfile                  Node 构建 + Nginx 运行镜像
 ├─ package.json
 └─ vite.config.ts
 ```
@@ -95,7 +99,7 @@ npm run lint
 npm run test
 ```
 
-`npm run test` 会启动本地生产预览，对 5 个路由分别在 1920×1080、1440×900、1366×768 下检查整体横向溢出、导航选中态、KPI 数量、ECharts 画布和控制台错误。
+`npm run test` 会启动本地生产预览，对 5 个路由分别在 1920×1080、1440×900、1366×768 下检查整体横向溢出、导航选中态、KPI 数量、ECharts 画布和控制台错误/警告。
 
 生成 5 张 1920×1080 页面截图：
 
@@ -238,6 +242,7 @@ git push -u origin main
 4. 同源部署时将 `/api` 反向代理到后端；跨域部署时配置白名单 CORS 和 HTTPS。
 5. 生产环境由服务端控制身份鉴权、结果授权、审计和字段脱敏，前端环境变量不存放任何秘密。
 6. ECharts 共享图表包约 221 KB gzip；如首屏网络预算更严，可继续按图表类型拆分异步模块。
+7. 可使用仓库内 `Dockerfile` 和 `deploy/docker-compose.example.yml` 构建 Nginx 容器；API 模式需先配置 `deploy/nginx.conf` 中的真实后端代理。
 
 ## 已知限制
 
@@ -248,3 +253,5 @@ git push -u origin main
 - 浏览器全屏依赖 Fullscreen API，必须由用户点击触发，且受浏览器策略限制。
 
 更多验收证据见 [QA 报告](docs/QA_REPORT.md) 与 [视觉一致性记录](docs/FIDELITY_LEDGER.md)。
+
+完整的开发、配置、部署、联调、安全与故障处理说明见 [项目详细说明书](docs/项目详细说明书.md)。生产部署示例位于 `Dockerfile` 与 `deploy/` 目录。
