@@ -12,20 +12,24 @@ export const router = createBrowserRouter([
         lazy: async () => ({ Component: (await import('../pages/OverviewPage/OverviewPage')).OverviewPage }),
       },
       {
-        path: '/economy',
-        lazy: async () => ({ Component: (await import('../pages/EconomyPage/EconomyPage')).EconomyPage }),
-      },
-      {
         path: '/tax-electric',
         lazy: async () => ({ Component: (await import('../pages/TaxElectricPage/TaxElectricPage')).TaxElectricPage }),
       },
       {
-        path: '/low-carbon',
-        lazy: async () => ({ Component: (await import('../pages/LowCarbonPage/LowCarbonPage')).LowCarbonPage }),
+        path: '/production',
+        lazy: async () => ({ Component: (await import('../pages/ProductionPage/ProductionPage')).ProductionPage }),
       },
       {
-        path: '/industry',
-        lazy: async () => ({ Component: (await import('../pages/IndustryPage/IndustryPage')).IndustryPage }),
+        path: '/sales',
+        lazy: async () => ({ Component: (await import('../pages/SalesPage/SalesPage')).SalesPage }),
+      },
+      {
+        path: '/confidence',
+        lazy: async () => ({ Component: (await import('../pages/ConfidencePage/ConfidencePage')).ConfidencePage }),
+      },
+      {
+        path: '/economy',
+        lazy: async () => ({ Component: (await import('../pages/EconomyPage/EconomyPage')).EconomyPage }),
       },
       { path: '*', element: <Navigate to="/" replace /> },
     ],

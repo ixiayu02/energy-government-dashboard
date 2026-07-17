@@ -96,7 +96,7 @@ export function IndustryPage() {
         <DataTable
           columns={columns}
           data={tableRows}
-          pageSize={5}
+          pageSize={10}
           rowKey={(row) => row.industryCode}
           searchable
           searchPlaceholder="搜索行业名称"

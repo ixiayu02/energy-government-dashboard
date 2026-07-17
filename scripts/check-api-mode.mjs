@@ -6,7 +6,7 @@ const host = '127.0.0.1'
 const port = 4174
 const baseUrl = `http://${host}:${port}`
 const viteBin = fileURLToPath(new URL('../node_modules/vite/bin/vite.js', import.meta.url))
-const routes = ['/', '/economy', '/tax-electric', '/low-carbon', '/industry']
+const routes = ['/', '/tax-electric', '/production', '/sales', '/confidence', '/economy']
 
 function runVite(args, dataMode) {
   return new Promise((resolve, reject) => {

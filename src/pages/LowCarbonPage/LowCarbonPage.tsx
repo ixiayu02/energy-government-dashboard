@@ -90,7 +90,7 @@ export function LowCarbonPage() {
         <DataTable
           columns={columns}
           data={data.enterprises}
-          pageSize={5}
+          pageSize={10}
           rowKey={(row) => row.enterpriseIdHash}
           searchable
           searchText={(row) => `${row.enterpriseIdHash} ${row.industryName} ${row.regionName}`}

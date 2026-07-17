@@ -3,10 +3,11 @@ import { DashboardIcon, type DashboardIconName } from './DashboardIcon'
 
 const navItems: Array<{ to: string; label: string; icon: DashboardIconName; end?: boolean }> = [
   { to: '/', label: '综合总览', icon: 'overview', end: true },
-  { to: '/economy', label: '经济运行', icon: 'economy' },
   { to: '/tax-electric', label: '税电融合', icon: 'taxElectric' },
-  { to: '/low-carbon', label: '低碳管理', icon: 'lowCarbon' },
-  { to: '/industry', label: '行业画像', icon: 'industry' },
+  { to: '/production', label: '生产指数', icon: 'production' },
+  { to: '/sales', label: '销售指数', icon: 'sales' },
+  { to: '/confidence', label: '信心指数', icon: 'confidence' },
+  { to: '/economy', label: '经济运行', icon: 'economy' },
 ]
 
 export function Sidebar() {

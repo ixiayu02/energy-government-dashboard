@@ -27,6 +27,7 @@ export function getMockTaxElectric(query: FilterQuery): TaxElectricViewModel {
       'tax_electric_index',
       'electric_activity_index',
       'tax_contribution_index',
+      'payment_stability_index',
     ]),
     regionRanking,
     heatmap: industryRows.flatMap((row) => heatmapMetrics.map((metricCode) => ({
@@ -44,6 +45,12 @@ export function getMockTaxElectric(query: FilterQuery): TaxElectricViewModel {
       '缴费稳定度对综合匹配的影响较大，建议关注连续两期下降的脱敏企业。',
       '当前结果由 MPC 联合计算产生，仅展示脱敏指标与等级。',
     ],
+    quality: {
+      matchedSamples: enterprises.length,
+      fieldCompleteness: '4 / 4',
+      computationStatus: '完成',
+      modelVersion: 'v1.1',
+    },
     updatedAt: latestUpdateTime(enterprises),
   }
 }

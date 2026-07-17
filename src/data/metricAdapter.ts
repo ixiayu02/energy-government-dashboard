@@ -33,8 +33,16 @@ export function splitEnterprisePeriod(rawId: string) {
 
 export function normalizeLegacyFields(input: Record<string, unknown>) {
   const companyId = input.company_id ?? input.compayny_id
-  const interestRate = input.interestRate ?? input.intertest_rate
-  return { ...input, company_id: companyId, interestRate }
+  const interestRate = input.interest_rate ?? input.interestRate ?? input.intertest_rate
+  const paidTax = input.paid_tax ?? input.Paid_Tax ?? input['已缴税额']
+  const actualPaymentAmount = input.actual_payment_amount ?? input.Actual_Payment_Amount ?? input['实缴金额']
+  return {
+    ...input,
+    company_id: companyId,
+    interest_rate: interestRate,
+    paid_tax: paidTax,
+    actual_payment_amount: actualPaymentAmount,
+  }
 }
 
 export function normalizeMetricResult(input: RawMetricResult | MetricResult): MetricResult {

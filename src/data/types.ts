@@ -3,9 +3,11 @@ export type DataMode = 'mock' | 'api'
 export type StatusTone = 'normal' | 'attention' | 'warning' | 'unknown'
 
 export type MetricCode =
+  | 'composite_index'
   | 'tax_electric_index'
   | 'production_index'
   | 'sales_index'
+  | 'confidence_index'
   | 'economic_operation_index'
   | 'low_carbon_score'
   | 'carbon_total'
@@ -16,9 +18,21 @@ export type MetricCode =
   | 'region_activity_index'
   | 'warning_level'
   | 'electric_activity_index'
+  | 'power_activity_index'
   | 'tax_contribution_index'
   | 'payment_stability_index'
+  | 'tax_basis_index'
+  | 'tax_payment_index'
+  | 'taxable_quantity_index'
   | 'sales_warning_level'
+  | 'primary_power_index'
+  | 'secondary_power_index'
+  | 'tertiary_power_index'
+  | 'living_power_index'
+  | 'power_stability_index'
+  | 'income_vs_industry_index'
+  | 'transaction_vs_industry_index'
+  | 'default_risk_probability'
   | 'rank_no'
   | 'carbon_intensity'
   | 'power_ratio'
@@ -162,10 +176,12 @@ export interface OverviewViewModel {
   kpis: KpiDatum[]
   trends: TrendSeries[]
   regionRanking: RankingDatum[]
+  economicRegionRanking: RankingDatum[]
   industryRanking: RankingDatum[]
   levelDistribution: DistributionDatum[]
   enterprises: EnterpriseMetricRow[]
   privacyStatus: PrivacyStatus
+  insights: string[]
   updatedAt: string
 }
 
@@ -178,6 +194,50 @@ export interface EconomyViewModel {
   volatilityDistribution: DistributionDatum[]
   warningDistribution: DistributionDatum[]
   regions: RegionMetricRow[]
+  insights: string[]
+  updatedAt: string
+}
+
+export interface MetricHeatmapCell {
+  dimensionCode: string
+  dimensionName: string
+  metricCode: MetricCode
+  metricName: string
+  value: number
+}
+
+export interface ProductionViewModel {
+  dataMode: DataMode
+  kpis: KpiDatum[]
+  trends: TrendSeries[]
+  regionRanking: RankingDatum[]
+  heatmap: MetricHeatmapCell[]
+  regions: RegionMetricRow[]
+  insights: string[]
+  updatedAt: string
+}
+
+export interface SalesViewModel {
+  dataMode: DataMode
+  kpis: KpiDatum[]
+  trends: TrendSeries[]
+  industryRanking: RankingDatum[]
+  heatmap: MetricHeatmapCell[]
+  levelDistribution: DistributionDatum[]
+  enterprises: EnterpriseMetricRow[]
+  insights: string[]
+  updatedAt: string
+}
+
+export interface ConfidenceViewModel {
+  dataMode: DataMode
+  kpis: KpiDatum[]
+  trends: TrendSeries[]
+  industryRanking: RankingDatum[]
+  heatmap: MetricHeatmapCell[]
+  levelDistribution: DistributionDatum[]
+  enterprises: EnterpriseMetricRow[]
+  insights: string[]
   updatedAt: string
 }
 
@@ -198,6 +258,12 @@ export interface TaxElectricViewModel {
   levelDistribution: DistributionDatum[]
   enterprises: EnterpriseMetricRow[]
   insights: string[]
+  quality: {
+    matchedSamples: number
+    fieldCompleteness: string
+    computationStatus: string
+    modelVersion: string
+  }
   updatedAt: string
 }
 

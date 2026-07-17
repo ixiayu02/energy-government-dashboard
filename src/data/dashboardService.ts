@@ -1,6 +1,7 @@
 import { apiGet } from './apiClient'
 import type {
   DataMode,
+  ConfidenceViewModel,
   EconomyViewModel,
   FilterOptions,
   FilterQuery,
@@ -8,13 +9,18 @@ import type {
   LowCarbonViewModel,
   MetricResult,
   OverviewViewModel,
+  ProductionViewModel,
+  SalesViewModel,
   TaxElectricViewModel,
 } from './types'
 import { filterOptions, metricResults } from '../mocks/dataset'
 import { getMockEconomy } from '../mocks/economy'
+import { getMockConfidence } from '../mocks/confidence'
 import { getMockIndustry } from '../mocks/industry'
 import { getMockLowCarbon } from '../mocks/lowCarbon'
 import { getMockOverview } from '../mocks/overview'
+import { getMockProduction } from '../mocks/production'
+import { getMockSales } from '../mocks/sales'
 import { getMockTaxElectric } from '../mocks/taxElectric'
 
 export interface DashboardService {
@@ -22,6 +28,9 @@ export interface DashboardService {
   getFilters(signal?: AbortSignal): Promise<FilterOptions>
   getOverview(query: FilterQuery, signal?: AbortSignal): Promise<OverviewViewModel>
   getEconomy(query: FilterQuery, signal?: AbortSignal): Promise<EconomyViewModel>
+  getProduction(query: FilterQuery, signal?: AbortSignal): Promise<ProductionViewModel>
+  getSales(query: FilterQuery, signal?: AbortSignal): Promise<SalesViewModel>
+  getConfidence(query: FilterQuery, signal?: AbortSignal): Promise<ConfidenceViewModel>
   getTaxElectric(query: FilterQuery, signal?: AbortSignal): Promise<TaxElectricViewModel>
   getLowCarbon(query: FilterQuery, signal?: AbortSignal): Promise<LowCarbonViewModel>
   getIndustry(query: FilterQuery, signal?: AbortSignal): Promise<IndustryViewModel>
@@ -51,6 +60,9 @@ const mockService: DashboardService = {
   getFilters: (signal) => waitForMock(() => filterOptions, signal),
   getOverview: (query, signal) => waitForMock(() => getMockOverview(query), signal),
   getEconomy: (query, signal) => waitForMock(() => getMockEconomy(query), signal),
+  getProduction: (query, signal) => waitForMock(() => getMockProduction(query), signal),
+  getSales: (query, signal) => waitForMock(() => getMockSales(query), signal),
+  getConfidence: (query, signal) => waitForMock(() => getMockConfidence(query), signal),
   getTaxElectric: (query, signal) => waitForMock(() => getMockTaxElectric(query), signal),
   getLowCarbon: (query, signal) => waitForMock(() => getMockLowCarbon(query), signal),
   getIndustry: (query, signal) => waitForMock(() => getMockIndustry(query), signal),
@@ -69,6 +81,9 @@ const apiService: DashboardService = {
   getFilters: (signal) => apiGet<FilterOptions>('/dashboard/filters', undefined, signal),
   getOverview: (query, signal) => apiGet<OverviewViewModel>('/dashboard/overview', queryParams(query), signal),
   getEconomy: (query, signal) => apiGet<EconomyViewModel>('/dashboard/economy', queryParams(query), signal),
+  getProduction: (query, signal) => apiGet<ProductionViewModel>('/dashboard/production', queryParams(query), signal),
+  getSales: (query, signal) => apiGet<SalesViewModel>('/dashboard/sales', queryParams(query), signal),
+  getConfidence: (query, signal) => apiGet<ConfidenceViewModel>('/dashboard/confidence', queryParams(query), signal),
   getTaxElectric: (query, signal) => apiGet<TaxElectricViewModel>('/dashboard/tax-electric', queryParams(query), signal),
   getLowCarbon: (query, signal) => apiGet<LowCarbonViewModel>('/dashboard/low-carbon', queryParams(query), signal),
   getIndustry: (query, signal) => apiGet<IndustryViewModel>('/dashboard/industries', queryParams(query), signal),

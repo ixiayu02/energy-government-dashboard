@@ -91,6 +91,12 @@ function metricLevel(code: MetricCode, value: number, lowCarbonScore: number, ma
     if (macroPressure <= 40) return 'C'
     return 'D'
   }
+  if (code === 'default_risk_probability') {
+    if (value <= 15) return 'A'
+    if (value <= 30) return 'B'
+    if (value <= 40) return 'C'
+    return 'D'
+  }
   return scoreLevel(value)
 }
 
@@ -151,6 +157,32 @@ function buildMetrics() {
         50,
         96,
       )
+      const primaryPower = clamp(69 + region.activityFactor * 0.6 + industry.productionFactor * 0.35 + trend * 0.72 + seasonal * 0.8, 52, 96)
+      const secondaryPower = clamp(74 + region.activityFactor * 0.85 + industry.productionFactor * 0.88 + trend * 0.96 + seasonal, 55, 98)
+      const tertiaryPower = clamp(72 + region.activityFactor * 0.54 + industry.taxFactor * 0.62 + trend * 0.68 + seasonal * 0.7, 52, 97)
+      const livingPower = clamp(70 + region.activityFactor * 0.28 + Math.sin(enterpriseIndex * 0.21) * 2.3 + seasonal * 0.4, 55, 94)
+      const powerActivity = clamp(
+        primaryPower * 0.2 + secondaryPower * 0.55 + tertiaryPower * 0.25,
+        54,
+        98,
+      )
+      const taxBasisIndex = clamp(taxContribution * 0.86 + production * 0.14 + Math.sin(enterpriseIndex * 0.33) * 1.1, 50, 97)
+      const taxPaymentIndex = clamp(paymentStability * 0.48 + taxContribution * 0.52 + Math.cos(enterpriseIndex * 0.27), 48, 97)
+      const taxableQuantityIndex = clamp(sales * 0.58 + production * 0.42 + seasonal * 0.4, 50, 96)
+      const powerStability = clamp(88 - Math.abs(powerOperation - production) * 1.2 - macroPressure * 0.16 + (enterpriseIndex % 7) * 0.35, 57, 96)
+      const incomeVsIndustry = clamp(70 + industry.taxFactor * 1.3 + region.activityFactor * 0.55 + enterpriseFactor * 0.45 + trend, 52, 96)
+      const transactionVsIndustry = clamp(69 + industry.productionFactor * 1.08 + region.activityFactor * 0.45 + enterpriseFactor * 0.38 + seasonal, 52, 97)
+      const defaultRiskProbability = clamp(38 - powerStability * 0.18 - incomeVsIndustry * 0.12 - transactionVsIndustry * 0.11 + macroPressure * 0.28, 4, 43)
+      const confidence = clamp(
+        powerStability * 0.32 + incomeVsIndustry * 0.26 + transactionVsIndustry * 0.26 + (100 - defaultRiskProbability) * 0.16,
+        50,
+        97,
+      )
+      const composite = clamp(
+        taxElectric * 0.22 + production * 0.2 + sales * 0.18 + confidence * 0.18 + economicOperation * 0.22,
+        52,
+        97,
+      )
       const carbonIntensity = clamp(
         28.4 + industry.carbonFactor * 0.92 - periodIndex * 0.21 + enterpriseFactor * 0.32,
         12,
@@ -181,9 +213,11 @@ function buildMetrics() {
       const changeRate = rounded(0.8 + trend * 0.18 + industry.productionFactor * 0.04 + region.activityFactor * 0.05, 2)
       const carbonChange = rounded(-1.1 - periodIndex * 0.09 - Math.max(0, industry.carbonFactor) * 0.04, 2)
       const metrics: Record<MetricCode, number> = {
+        composite_index: composite,
         tax_electric_index: taxElectric,
         production_index: production,
         sales_index: sales,
+        confidence_index: confidence,
         economic_operation_index: economicOperation,
         low_carbon_score: lowCarbonScore,
         carbon_total: carbonTotal,
@@ -194,9 +228,21 @@ function buildMetrics() {
         region_activity_index: regionActivity,
         warning_level: warning,
         electric_activity_index: electricActivity,
+        power_activity_index: powerActivity,
         tax_contribution_index: taxContribution,
         payment_stability_index: paymentStability,
+        tax_basis_index: taxBasisIndex,
+        tax_payment_index: taxPaymentIndex,
+        taxable_quantity_index: taxableQuantityIndex,
         sales_warning_level: salesWarning,
+        primary_power_index: primaryPower,
+        secondary_power_index: secondaryPower,
+        tertiary_power_index: tertiaryPower,
+        living_power_index: livingPower,
+        power_stability_index: powerStability,
+        income_vs_industry_index: incomeVsIndustry,
+        transaction_vs_industry_index: transactionVsIndustry,
+        default_risk_probability: defaultRiskProbability,
         rank_no: 0,
         carbon_intensity: carbonIntensity,
         power_ratio: powerRatio,

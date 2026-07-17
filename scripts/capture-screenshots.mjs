@@ -5,10 +5,11 @@ const baseUrl = process.env.DASHBOARD_URL || 'http://127.0.0.1:5173'
 const requestedPage = process.argv[2]
 const pages = [
   { name: 'overview', path: '/' },
-  { name: 'economy', path: '/economy' },
   { name: 'tax-electric', path: '/tax-electric' },
-  { name: 'low-carbon', path: '/low-carbon' },
-  { name: 'industry', path: '/industry' },
+  { name: 'production', path: '/production' },
+  { name: 'sales', path: '/sales' },
+  { name: 'confidence', path: '/confidence' },
+  { name: 'economy', path: '/economy' },
 ].filter((page) => !requestedPage || page.name === requestedPage)
 
 if (pages.length === 0) throw new Error(`Unknown dashboard page: ${requestedPage}`)

@@ -12,6 +12,7 @@ function volatilityDistribution(query: FilterQuery): DistributionDatum[] {
     { level: 'fall-low', label: '小幅下降', tone: 'attention' as StatusTone, count: 0 },
     { level: 'fall-high', label: '大幅下降', tone: 'warning' as StatusTone, count: 0 },
   ]
+
   current.forEach((row) => {
     const value = Number(row.values.economic_operation_index)
     const previousValue = previousMap.get(row.regionCode) ?? value
@@ -19,6 +20,7 @@ function volatilityDistribution(query: FilterQuery): DistributionDatum[] {
     const index = change > 2 ? 0 : change > 0.5 ? 1 : change > -0.5 ? 2 : change > -2 ? 3 : 4
     groups[index].count += 1
   })
+
   const total = current.length || 1
   return groups.map((group) => ({
     level: group.level,
@@ -45,34 +47,54 @@ function warningDistribution(query: FilterQuery): DistributionDatum[] {
 
 export function getMockEconomy(query: FilterQuery): EconomyViewModel {
   const regions = mockMetricAdapter.regionRows(query, [
-    'production_index',
     'economic_operation_index',
-    'macro_pressure_index',
-    'region_activity_index',
-    'power_operation_index',
+    'production_index',
     'profit_index',
+    'power_activity_index',
+    'macro_environment_index',
+    'macro_pressure_index',
     'warning_level',
     'change_rate',
   ])
-  const contributionRanking = mockMetricAdapter.ranking(query, 'production_index', 'industry')
+  const warnings = warningDistribution(query)
+  const warningCount = warnings.find((item) => item.level === 'warning')?.value ?? 0
+  const warningKpi = mockMetricAdapter.kpis(query, ['warning_level'])[0]
+
   return {
     dataMode: 'mock',
-    kpis: mockMetricAdapter.kpis(query, [
-      'production_index',
-      'economic_operation_index',
-      'macro_pressure_index',
-      'region_activity_index',
-    ]),
+    kpis: [
+      ...mockMetricAdapter.kpis(query, [
+        'economic_operation_index',
+        'macro_environment_index',
+        'macro_pressure_index',
+      ]),
+      {
+        ...warningKpi,
+        label: '预警区域数',
+        value: warningCount,
+        unit: '个',
+        changeRate: 0,
+        statusText: warningCount > 0 ? '需要关注' : '稳中向好',
+        statusTone: warningCount > 0 ? 'attention' : 'normal',
+        icon: '警',
+      },
+    ],
     trends: mockMetricAdapter.trends(query, [
       'economic_operation_index',
       'production_index',
+      'macro_environment_index',
       'macro_pressure_index',
     ]),
     regionRanking: mockMetricAdapter.ranking(query, 'economic_operation_index', 'region'),
-    contributionDistribution: rankingToDistribution(contributionRanking),
+    contributionDistribution: rankingToDistribution(mockMetricAdapter.ranking(query, 'production_index', 'industry')),
     volatilityDistribution: volatilityDistribution(query),
-    warningDistribution: warningDistribution(query),
+    warningDistribution: warnings,
     regions,
+    insights: [
+      '经济运行指数为区域级 MPC 模型结果，不对应单一企业经营数据。',
+      '宏观环境指数综合产业利润表现，宏观压力指数反映通胀与融资成本等压力变量。',
+      `${regions[0]?.regionName ?? '当前区域'}经济运行指数处于当前筛选范围的前列。`,
+    ],
     updatedAt: latestUpdateTime(regions),
   }
 }

@@ -8,10 +8,11 @@ const baseUrl = `http://${host}:${port}`
 const viteBin = fileURLToPath(new URL('../node_modules/vite/bin/vite.js', import.meta.url))
 const routes = [
   { name: 'overview', path: '/', kpis: 6 },
-  { name: 'economy', path: '/economy', kpis: 4 },
   { name: 'tax-electric', path: '/tax-electric', kpis: 4 },
-  { name: 'low-carbon', path: '/low-carbon', kpis: 4 },
-  { name: 'industry', path: '/industry', kpis: 4 },
+  { name: 'production', path: '/production', kpis: 4 },
+  { name: 'sales', path: '/sales', kpis: 4 },
+  { name: 'confidence', path: '/confidence', kpis: 4 },
+  { name: 'economy', path: '/economy', kpis: 4 },
 ]
 const viewports = [
   { width: 1920, height: 1080 },
